@@ -38,6 +38,11 @@ if (WIN32)
 
   target_compile_definitions(ifc-basic PRIVATE IFC_FILE="${CMAKE_BINARY_DIR}/m.ifc")
 
+  # Those pesky min/max macros.
+  if(WIN32)
+    target_compile_definitions(ifc-printer PRIVATE NOMINMAX)
+  endif()
+
   # Libs for ifc-basic
   target_link_libraries(ifc-basic PRIVATE Microsoft.IFC::SDK)
   target_link_libraries(ifc-basic PRIVATE doctest::doctest)
