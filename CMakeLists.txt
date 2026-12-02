@@ -18,11 +18,6 @@ include(CMakeDependentOption)
 
 find_package(Microsoft.GSL REQUIRED)
 
-# Those pesky min/max macros.
-if(WIN32)
-  add_compile_definitions(NOMINMAX)
-endif()
-
 # The `reader` component.
 add_library(
     ifc-reader STATIC
@@ -61,6 +56,10 @@ add_library(
 )
 add_library(Microsoft.IFC::DOM ALIAS ifc-dom)
 set_property(TARGET ifc-dom PROPERTY EXPORT_NAME DOM)
+# Those pesky min/max macros.
+if(WIN32)
+  target_compile_definitions(ifc-dom PRIVATE NOMINMAX)
+endif()
 target_link_libraries(ifc-dom PUBLIC ifc-reader)
 target_compile_features(ifc-dom PUBLIC cxx_std_23)
 target_include_directories(ifc-dom PUBLIC "\$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>")
@@ -76,6 +75,10 @@ if(BUILD_TOOLS)
   )
   add_executable(Microsoft.IFC::Tool ALIAS ifc)
   set_property(TARGET ifc PROPERTY EXPORT_NAME Tool)
+  # Those pesky min/max macros.
+  if(WIN32)
+    target_compile_definitions(ifc PRIVATE NOMINMAX)
+  endif()
   target_compile_features(ifc PUBLIC cxx_std_23)
   target_link_libraries(ifc ifc-reader)
   target_include_directories(ifc PUBLIC "\$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>")
@@ -96,6 +99,10 @@ if(BUILD_PRINTER)
   )
   target_link_libraries(ifc-printer PRIVATE ifc-dom ifc-reader)
   target_compile_features(ifc-printer PRIVATE cxx_std_23)
+  # Those pesky min/max macros.
+  if(WIN32)
+    target_compile_definitions(ifc-printer PRIVATE NOMINMAX)
+  endif()
 endif()
 
 if(NOT CMAKE_SKIP_INSTALL_RULES)
